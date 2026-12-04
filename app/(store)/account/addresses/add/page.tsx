@@ -6,26 +6,26 @@ export default function AddAddressPage() {
   return (
     <div className="max-w-2xl mx-auto px-4 py-6">
       {/* Breadcrumb */}
-      <nav className="text-sm text-[#007185] mb-4">
-        <Link href="/account" className="hover:underline hover:text-[#C7511F]">
+      <nav className="text-sm text-brand mb-4">
+        <Link href="/account" className="hover:underline hover:text-brand-ink">
           Your Account
         </Link>
-        <span className="mx-1 text-[#565959]">›</span>
-        <Link href="/account/addresses" className="hover:underline hover:text-[#C7511F]">
+        <span className="mx-1 text-ink-muted">›</span>
+        <Link href="/account/addresses" className="hover:underline hover:text-brand-ink">
           Your Addresses
         </Link>
-        <span className="mx-1 text-[#565959]">›</span>
-        <span className="text-[#C7511F]">Add a New Address</span>
+        <span className="mx-1 text-ink-muted">›</span>
+        <span className="text-brand-ink">Add a New Address</span>
       </nav>
 
-      <h1 className="text-2xl font-normal text-[#0F1111] mb-6">
+      <h1 className="text-2xl font-normal text-ink mb-6">
         Add a new address
       </h1>
 
       <form action={addAddressAction} className="space-y-4">
         {/* Full Name */}
         <div>
-          <label htmlFor="fullName" className="block text-sm font-medium text-[#0F1111] mb-1">
+          <label htmlFor="fullName" className="block text-sm font-medium text-ink mb-1">
             Full name <span className="text-red-600">*</span>
           </label>
           <input
@@ -33,20 +33,20 @@ export default function AddAddressPage() {
             name="fullName"
             type="text"
             required
-            className="w-full border border-[#888c8c] rounded-sm px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#e77600] focus:border-[#e77600]"
+            className="w-full border border-line-input rounded-sm px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand focus:border-brand"
           />
         </div>
 
         {/* Phone */}
         <div>
-          <label className="block text-sm font-medium text-[#0F1111] mb-1">
+          <label className="block text-sm font-medium text-ink mb-1">
             Mobile number <span className="text-red-600">*</span>
           </label>
           <div className="flex gap-2">
             <select
               name="phonePrefix"
               defaultValue="+27"
-              className="border border-[#888c8c] rounded-sm px-2 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#e77600] bg-white"
+              className="border border-line-input rounded-sm px-2 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand bg-white"
             >
               <option value="+27">🇿🇦 +27</option>
               <option value="+263">🇿🇼 +263</option>
@@ -57,14 +57,14 @@ export default function AddAddressPage() {
               type="tel"
               required
               placeholder="821234567"
-              className="flex-1 border border-[#888c8c] rounded-sm px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#e77600] focus:border-[#e77600]"
+              className="flex-1 border border-line-input rounded-sm px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand focus:border-brand"
             />
           </div>
         </div>
 
         {/* Street Address */}
         <div>
-          <label htmlFor="streetAddress" className="block text-sm font-medium text-[#0F1111] mb-1">
+          <label htmlFor="streetAddress" className="block text-sm font-medium text-ink mb-1">
             Street address <span className="text-red-600">*</span>
           </label>
           <input
@@ -73,13 +73,13 @@ export default function AddAddressPage() {
             type="text"
             required
             placeholder="House number and street name"
-            className="w-full border border-[#888c8c] rounded-sm px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#e77600] focus:border-[#e77600]"
+            className="w-full border border-line-input rounded-sm px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand focus:border-brand"
           />
         </div>
 
         {/* Building Details */}
         <div>
-          <label htmlFor="buildingDetails" className="block text-sm font-medium text-[#0F1111] mb-1">
+          <label htmlFor="buildingDetails" className="block text-sm font-medium text-ink mb-1">
             Building, apartment, unit (optional)
           </label>
           <input
@@ -87,27 +87,27 @@ export default function AddAddressPage() {
             name="buildingDetails"
             type="text"
             placeholder="Apt 4B, Floor 2, etc."
-            className="w-full border border-[#888c8c] rounded-sm px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#e77600] focus:border-[#e77600]"
+            className="w-full border border-line-input rounded-sm px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand focus:border-brand"
           />
         </div>
 
         {/* Suburb */}
         <div>
-          <label htmlFor="suburb" className="block text-sm font-medium text-[#0F1111] mb-1">
+          <label htmlFor="suburb" className="block text-sm font-medium text-ink mb-1">
             Suburb (optional)
           </label>
           <input
             id="suburb"
             name="suburb"
             type="text"
-            className="w-full border border-[#888c8c] rounded-sm px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#e77600] focus:border-[#e77600]"
+            className="w-full border border-line-input rounded-sm px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand focus:border-brand"
           />
         </div>
 
         {/* City + Postal */}
         <div className="grid grid-cols-2 gap-3">
           <div>
-            <label htmlFor="city" className="block text-sm font-medium text-[#0F1111] mb-1">
+            <label htmlFor="city" className="block text-sm font-medium text-ink mb-1">
               City <span className="text-red-600">*</span>
             </label>
             <input
@@ -115,11 +115,11 @@ export default function AddAddressPage() {
               name="city"
               type="text"
               required
-              className="w-full border border-[#888c8c] rounded-sm px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#e77600] focus:border-[#e77600]"
+              className="w-full border border-line-input rounded-sm px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand focus:border-brand"
             />
           </div>
           <div>
-            <label htmlFor="postalCode" className="block text-sm font-medium text-[#0F1111] mb-1">
+            <label htmlFor="postalCode" className="block text-sm font-medium text-ink mb-1">
               Postal code <span className="text-red-600">*</span>
             </label>
             <input
@@ -127,20 +127,20 @@ export default function AddAddressPage() {
               name="postalCode"
               type="text"
               required
-              className="w-full border border-[#888c8c] rounded-sm px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#e77600] focus:border-[#e77600]"
+              className="w-full border border-line-input rounded-sm px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand focus:border-brand"
             />
           </div>
         </div>
 
         {/* Province */}
         <div>
-          <label htmlFor="province" className="block text-sm font-medium text-[#0F1111] mb-1">
+          <label htmlFor="province" className="block text-sm font-medium text-ink mb-1">
             Province (optional)
           </label>
           <select
             id="province"
             name="province"
-            className="w-full border border-[#888c8c] rounded-sm px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#e77600] bg-white"
+            className="w-full border border-line-input rounded-sm px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand bg-white"
           >
             <option value="">— Select province —</option>
             {ZA_PROVINCES.map((p) => (
@@ -151,7 +151,7 @@ export default function AddAddressPage() {
 
         {/* Country */}
         <div>
-          <label htmlFor="country" className="block text-sm font-medium text-[#0F1111] mb-1">
+          <label htmlFor="country" className="block text-sm font-medium text-ink mb-1">
             Country <span className="text-red-600">*</span>
           </label>
           <select
@@ -159,7 +159,7 @@ export default function AddAddressPage() {
             name="country"
             defaultValue="ZA"
             required
-            className="w-full border border-[#888c8c] rounded-sm px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#e77600] bg-white"
+            className="w-full border border-line-input rounded-sm px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand bg-white"
           >
             <option value="ZA">South Africa</option>
             <option value="ZW">Zimbabwe</option>
@@ -168,14 +168,14 @@ export default function AddAddressPage() {
 
         {/* Address Type */}
         <div>
-          <span className="block text-sm font-medium text-[#0F1111] mb-2">Address type</span>
+          <span className="block text-sm font-medium text-ink mb-2">Address type</span>
           <div className="flex gap-4">
             <label className="flex items-center gap-2 text-sm cursor-pointer">
-              <input type="radio" name="addressType" value="Home/Residential" defaultChecked className="accent-[#e77600]" />
+              <input type="radio" name="addressType" value="Home/Residential" defaultChecked className="accent-brand" />
               Home / Residential
             </label>
             <label className="flex items-center gap-2 text-sm cursor-pointer">
-              <input type="radio" name="addressType" value="Office/Business" className="accent-[#e77600]" />
+              <input type="radio" name="addressType" value="Office/Business" className="accent-brand" />
               Office / Business
             </label>
           </div>
@@ -183,7 +183,7 @@ export default function AddAddressPage() {
 
         {/* Delivery Instructions */}
         <div>
-          <label htmlFor="deliveryInstructions" className="block text-sm font-medium text-[#0F1111] mb-1">
+          <label htmlFor="deliveryInstructions" className="block text-sm font-medium text-ink mb-1">
             Delivery instructions (optional)
           </label>
           <textarea
@@ -191,7 +191,7 @@ export default function AddAddressPage() {
             name="deliveryInstructions"
             rows={3}
             placeholder="Gate code, nearby landmark, etc."
-            className="w-full border border-[#888c8c] rounded-sm px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#e77600] focus:border-[#e77600] resize-none"
+            className="w-full border border-line-input rounded-sm px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand focus:border-brand resize-none"
           />
         </div>
 
@@ -201,7 +201,7 @@ export default function AddAddressPage() {
             <input
               type="checkbox"
               name="isDefault"
-              className="w-4 h-4 accent-[#e77600]"
+              className="w-4 h-4 accent-brand"
             />
             Make this my default address
           </label>
@@ -211,13 +211,13 @@ export default function AddAddressPage() {
         <div className="flex gap-3 pt-2">
           <button
             type="submit"
-            className="bg-[#FFD814] hover:bg-[#F7CA00] border border-[#FCD200] rounded-sm px-6 py-2 text-sm font-normal text-[#0F1111] cursor-pointer transition-colors"
+            className="bg-clay hover:bg-clay-hover rounded-sm px-6 py-2 text-sm font-semibold text-white cursor-pointer transition-colors"
           >
             Add address
           </button>
           <Link
             href="/account/addresses"
-            className="border border-[#888c8c] rounded-sm px-6 py-2 text-sm text-[#0F1111] hover:bg-[#f7f8f8] transition-colors"
+            className="border border-line-input rounded-sm px-6 py-2 text-sm text-ink hover:bg-sand transition-colors"
           >
             Cancel
           </Link>

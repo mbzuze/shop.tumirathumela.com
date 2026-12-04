@@ -7,30 +7,52 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme {
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: var(--font-bricolage), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
 }
 
 :root {
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
-  --destructive-foreground: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
+  /* TumiraThumela "Msasa & Clay" brand tokens. Every text pairing below
+     passes WCAG AA; see docs/DESIGN-SYSTEM.md for the contrast table. */
+  --tt-brand: #0E5A4E;        /* msasa teal: nav, links, selected */
+  --tt-brand-ink: #0A3F37;    /* deeper teal: header, hover */
+  --tt-brand-soft: #DCEDE8;
+  --tt-brand-tint: #F0F7F4;
+  --tt-clay: #B3401C;         /* primary actions */
+  --tt-clay-hover: #973313;
+  --tt-clay-soft: #FBE9E2;
+  --tt-sun: #F2B33D;          /* deals only, always with ink text */
+  --tt-sun-soft: #FCE9C4;
+  --tt-ink: #1C1A17;
+  --tt-ink-muted: #5E574D;
+  --tt-paper: #FBF7F0;
+  --tt-sand: #F3EDE2;
+  --tt-line: #E8E1D5;
+  --tt-line-strong: #CFC6B6;
+  --tt-line-input: #8F8576;   /* 3:1 against white, for form controls */
+  --tt-success: #1F6B3A;
+  --tt-success-soft: #E4F2E8;
+  --tt-warn: #8A5300;
+
+  --background: #FBF7F0;
+  --foreground: #1C1A17;
+  --card: #FFFFFF;
+  --card-foreground: #1C1A17;
+  --popover: #FFFFFF;
+  --popover-foreground: #1C1A17;
+  --primary: #0E5A4E;
+  --primary-foreground: #FFFFFF;
+  --secondary: #F3EDE2;
+  --secondary-foreground: #1C1A17;
+  --muted: #F3EDE2;
+  --muted-foreground: #5E574D;
+  --accent: #F0F7F4;
+  --accent-foreground: #0A3F37;
+  --destructive: #B42318;
+  --destructive-foreground: #B42318;
+  --border: #E8E1D5;
+  --input: #8F8576;
+  --ring: #0E5A4E;
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);
   --chart-3: oklch(0.398 0.07 227.392);
@@ -119,17 +141,86 @@
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
-  --color-tt-navy: #131921;
-  --color-tt-navy-light: #232F3E;
-  --color-tt-orange: #FEBD69;
-  --color-tt-orange-hover: #F3A847;
+  --color-brand: var(--tt-brand);
+  --color-brand-ink: var(--tt-brand-ink);
+  --color-brand-soft: var(--tt-brand-soft);
+  --color-brand-tint: var(--tt-brand-tint);
+  --color-clay: var(--tt-clay);
+  --color-clay-hover: var(--tt-clay-hover);
+  --color-clay-soft: var(--tt-clay-soft);
+  --color-sun: var(--tt-sun);
+  --color-sun-soft: var(--tt-sun-soft);
+  --color-ink: var(--tt-ink);
+  --color-ink-muted: var(--tt-ink-muted);
+  --color-paper: var(--tt-paper);
+  --color-sand: var(--tt-sand);
+  --color-line: var(--tt-line);
+  --color-line-strong: var(--tt-line-strong);
+  --color-line-input: var(--tt-line-input);
+  --color-success: var(--tt-success);
+  --color-success-soft: var(--tt-success-soft);
+  --color-warn: var(--tt-warn);
+  --shadow-card: 0 1px 2px rgb(28 26 23 / 0.04), 0 8px 24px -12px rgb(28 26 23 / 0.12);
+  --shadow-lift: 0 2px 4px rgb(28 26 23 / 0.06), 0 18px 40px -16px rgb(28 26 23 / 0.22);
 }
 
 @layer base {
   * {
     @apply border-border outline-ring/50;
   }
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+  }
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background text-foreground font-sans antialiased;
+    font-feature-settings: "cv11", "ss01";
+  }
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+    letter-spacing: -0.015em;
+  }
+  :focus-visible {
+    outline: 2px solid var(--tt-brand);
+    outline-offset: 2px;
+  }
+  /* Teal-on-teal focus rings vanish; dark surfaces switch to sun. */
+  [data-surface="dark"] :focus-visible,
+  [data-surface="dark"]:focus-visible {
+    outline-color: var(--tt-sun);
+  }
+  ::selection {
+    background: var(--tt-sun-soft);
+    color: var(--tt-ink);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer utilities {
+  .tabular { font-variant-numeric: tabular-nums; }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  /* The "route line": a dashed parcel path, the brand's signature motif. */
+  .route-line {
+    background-image: linear-gradient(to right, currentColor 55%, transparent 0%);
+    background-size: 10px 2px;
+    background-repeat: repeat-x;
+    height: 2px;
+  }
+  .container-page {
+    width: 100%;
+    max-width: 1320px;
+    margin-inline: auto;
+    padding-inline: 1rem;
+  }
+  @media (min-width: 768px) {
+    .container-page { padding-inline: 1.5rem; }
   }
 }

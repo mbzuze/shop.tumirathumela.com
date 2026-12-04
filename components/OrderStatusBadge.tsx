@@ -18,7 +18,7 @@ export function OrderStatusBadge({ status }: OrderStatusBadgeProps) {
   
   const { label, color } = config[status?.toLowerCase()] || { 
     label: status || "Unknown", 
-    color: "bg-gray-100 text-gray-800" 
+    color: "bg-stone-100 text-stone-800" 
   };
   
   return (

@@ -42,46 +42,46 @@ function AddressCard({
 
   return (
     <div
-      className={`relative border rounded-sm p-4 bg-white border-[#c8c8c8]`}
+      className={`relative border rounded-sm p-4 bg-white border-line-strong`}
     >
       {address.isDefault && (
-        <div className="text-xs text-[#565959] mb-2 flex items-center gap-1">
-          <span className="font-semibold text-[#131921]">Default:</span>
-          <span className="text-[#f90]">★</span>
+        <div className="text-xs text-ink-muted mb-2 flex items-center gap-1">
+          <span className="font-semibold text-ink">Default:</span>
+          <span className="text-sun">★</span>
         </div>
       )}
 
-      <p className="font-bold text-sm text-[#0F1111]">{address.fullName}</p>
-      <p className="text-sm text-[#0F1111]">{address.streetAddress}</p>
+      <p className="font-bold text-sm text-ink">{address.fullName}</p>
+      <p className="text-sm text-ink">{address.streetAddress}</p>
       {address.buildingDetails && (
-        <p className="text-sm text-[#0F1111]">{address.buildingDetails}</p>
+        <p className="text-sm text-ink">{address.buildingDetails}</p>
       )}
       {address.suburb && (
-        <p className="text-sm text-[#0F1111]">{address.suburb}</p>
+        <p className="text-sm text-ink">{address.suburb}</p>
       )}
-      <p className="text-sm text-[#0F1111]">
+      <p className="text-sm text-ink">
         {[address.city, address.province, address.postalCode]
           .filter(Boolean)
           .join(", ")}
       </p>
-      <p className="text-sm text-[#0F1111]">
+      <p className="text-sm text-ink">
         {COUNTRY_LABELS[address.country] ?? address.country}
       </p>
-      <p className="text-sm text-[#0F1111]">
+      <p className="text-sm text-ink">
         Phone number: {address.phone}
       </p>
 
       <div className="mt-3 flex items-center gap-0 text-sm">
         <Link
           href={`/account/addresses/edit/${address._id}`}
-          className="text-[#007185] hover:text-[#C7511F] hover:underline pr-2 border-r border-[#c8c8c8]"
+          className="text-brand hover:text-brand-ink hover:underline pr-2 border-r border-line-strong"
         >
           Edit
         </Link>
         <button
           onClick={handleRemove}
           disabled={removing}
-          className="text-[#007185] hover:text-[#C7511F] hover:underline px-2 border-r border-[#c8c8c8] disabled:opacity-50"
+          className="text-brand hover:text-brand-ink hover:underline px-2 border-r border-line-strong disabled:opacity-50"
         >
           {removing ? "Removing…" : "Remove"}
         </button>
@@ -89,7 +89,7 @@ function AddressCard({
           <button
             onClick={handleSetDefault}
             disabled={settingDefault}
-            className="text-[#007185] hover:text-[#C7511F] hover:underline pl-2 disabled:opacity-50"
+            className="text-brand hover:text-brand-ink hover:underline pl-2 disabled:opacity-50"
           >
             {settingDefault ? "Setting…" : "Set as Default"}
           </button>
@@ -104,12 +104,12 @@ function AddAddressCard() {
   return (
     <Link
       href="/account/addresses/add"
-      className="flex flex-col items-center justify-center border-2 border-dashed border-[#c8c8c8] rounded-sm p-8 hover:border-[#007185] hover:bg-[#f7fafa] transition-colors min-h-[160px] group"
+      className="flex flex-col items-center justify-center border-2 border-dashed border-line-strong rounded-sm p-8 hover:border-brand hover:bg-sand transition-colors min-h-[160px] group"
     >
-      <span className="text-4xl text-[#c8c8c8] group-hover:text-[#007185] mb-2 leading-none select-none">
+      <span className="text-4xl text-line-strong group-hover:text-brand mb-2 leading-none select-none">
         +
       </span>
-      <span className="text-sm font-semibold text-[#0F1111] group-hover:text-[#007185]">
+      <span className="text-sm font-semibold text-ink group-hover:text-brand">
         Add address
       </span>
     </Link>
@@ -148,15 +148,15 @@ export default function AddressesPage() {
   return (
     <div className="max-w-4xl mx-auto px-4 py-6">
       {/* Breadcrumb */}
-      <nav className="text-sm text-[#007185] mb-4">
-        <Link href="/account" className="hover:underline hover:text-[#C7511F]">
+      <nav className="text-sm text-brand mb-4">
+        <Link href="/account" className="hover:underline hover:text-brand-ink">
           Your Account
         </Link>
-        <span className="mx-1 text-[#565959]">›</span>
-        <span className="text-[#C7511F]">Your Addresses</span>
+        <span className="mx-1 text-ink-muted">›</span>
+        <span className="text-brand-ink">Your Addresses</span>
       </nav>
 
-      <h1 className="text-3xl font-normal text-[#0F1111] mb-6">
+      <h1 className="text-3xl font-normal text-ink mb-6">
         Your Addresses
       </h1>
 
@@ -165,7 +165,7 @@ export default function AddressesPage() {
           {[...Array(3)].map((_, i) => (
             <div
               key={i}
-              className="h-40 bg-gray-100 rounded-sm animate-pulse"
+              className="h-40 bg-stone-100 rounded-sm animate-pulse"
             />
           ))}
         </div>
@@ -185,15 +185,15 @@ export default function AddressesPage() {
 
       {/* Related links */}
       {!loading && (
-        <div className="mt-8 pt-6 border-t border-[#ddd]">
-          <h2 className="text-base font-semibold text-[#0F1111] mb-2">
+        <div className="mt-8 pt-6 border-t border-line">
+          <h2 className="text-base font-semibold text-ink mb-2">
             Related
           </h2>
           <ul className="space-y-1">
             <li>
               <Link
                 href="/orders"
-                className="text-sm text-[#007185] hover:underline hover:text-[#C7511F]"
+                className="text-sm text-brand hover:underline hover:text-brand-ink"
               >
                 Change address on an open order
               </Link>

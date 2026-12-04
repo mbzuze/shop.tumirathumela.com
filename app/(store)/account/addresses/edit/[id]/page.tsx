@@ -34,26 +34,26 @@ export default async function EditAddressPage({
   return (
     <div className="max-w-2xl mx-auto px-4 py-6">
       {/* Breadcrumb */}
-      <nav className="text-sm text-[#007185] mb-4">
-        <Link href="/account" className="hover:underline hover:text-[#C7511F]">
+      <nav className="text-sm text-brand mb-4">
+        <Link href="/account" className="hover:underline hover:text-brand-ink">
           Your Account
         </Link>
-        <span className="mx-1 text-[#565959]">›</span>
-        <Link href="/account/addresses" className="hover:underline hover:text-[#C7511F]">
+        <span className="mx-1 text-ink-muted">›</span>
+        <Link href="/account/addresses" className="hover:underline hover:text-brand-ink">
           Your Addresses
         </Link>
-        <span className="mx-1 text-[#565959]">›</span>
-        <span className="text-[#C7511F]">Edit Address</span>
+        <span className="mx-1 text-ink-muted">›</span>
+        <span className="text-brand-ink">Edit Address</span>
       </nav>
 
-      <h1 className="text-2xl font-normal text-[#0F1111] mb-6">
+      <h1 className="text-2xl font-normal text-ink mb-6">
         Edit address
       </h1>
 
       <form action={boundAction} className="space-y-4">
         {/* Full Name */}
         <div>
-          <label htmlFor="fullName" className="block text-sm font-medium text-[#0F1111] mb-1">
+          <label htmlFor="fullName" className="block text-sm font-medium text-ink mb-1">
             Full name <span className="text-red-600">*</span>
           </label>
           <input
@@ -62,20 +62,20 @@ export default async function EditAddressPage({
             type="text"
             required
             defaultValue={address.fullName}
-            className="w-full border border-[#888c8c] rounded-sm px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#e77600] focus:border-[#e77600]"
+            className="w-full border border-line-input rounded-sm px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand focus:border-brand"
           />
         </div>
 
         {/* Phone */}
         <div>
-          <label className="block text-sm font-medium text-[#0F1111] mb-1">
+          <label className="block text-sm font-medium text-ink mb-1">
             Mobile number <span className="text-red-600">*</span>
           </label>
           <div className="flex gap-2">
             <select
               name="phonePrefix"
               defaultValue={phonePrefix}
-              className="border border-[#888c8c] rounded-sm px-2 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#e77600] bg-white"
+              className="border border-line-input rounded-sm px-2 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand bg-white"
             >
               <option value="+27">🇿🇦 +27</option>
               <option value="+263">🇿🇼 +263</option>
@@ -85,14 +85,14 @@ export default async function EditAddressPage({
               type="tel"
               required
               defaultValue={phoneNumber}
-              className="flex-1 border border-[#888c8c] rounded-sm px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#e77600] focus:border-[#e77600]"
+              className="flex-1 border border-line-input rounded-sm px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand focus:border-brand"
             />
           </div>
         </div>
 
         {/* Street Address */}
         <div>
-          <label htmlFor="streetAddress" className="block text-sm font-medium text-[#0F1111] mb-1">
+          <label htmlFor="streetAddress" className="block text-sm font-medium text-ink mb-1">
             Street address <span className="text-red-600">*</span>
           </label>
           <input
@@ -101,13 +101,13 @@ export default async function EditAddressPage({
             type="text"
             required
             defaultValue={address.streetAddress}
-            className="w-full border border-[#888c8c] rounded-sm px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#e77600] focus:border-[#e77600]"
+            className="w-full border border-line-input rounded-sm px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand focus:border-brand"
           />
         </div>
 
         {/* Building Details */}
         <div>
-          <label htmlFor="buildingDetails" className="block text-sm font-medium text-[#0F1111] mb-1">
+          <label htmlFor="buildingDetails" className="block text-sm font-medium text-ink mb-1">
             Building, apartment, unit (optional)
           </label>
           <input
@@ -115,13 +115,13 @@ export default async function EditAddressPage({
             name="buildingDetails"
             type="text"
             defaultValue={address.buildingDetails || ""}
-            className="w-full border border-[#888c8c] rounded-sm px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#e77600] focus:border-[#e77600]"
+            className="w-full border border-line-input rounded-sm px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand focus:border-brand"
           />
         </div>
 
         {/* Suburb */}
         <div>
-          <label htmlFor="suburb" className="block text-sm font-medium text-[#0F1111] mb-1">
+          <label htmlFor="suburb" className="block text-sm font-medium text-ink mb-1">
             Suburb (optional)
           </label>
           <input
@@ -129,14 +129,14 @@ export default async function EditAddressPage({
             name="suburb"
             type="text"
             defaultValue={address.suburb || ""}
-            className="w-full border border-[#888c8c] rounded-sm px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#e77600] focus:border-[#e77600]"
+            className="w-full border border-line-input rounded-sm px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand focus:border-brand"
           />
         </div>
 
         {/* City + Postal */}
         <div className="grid grid-cols-2 gap-3">
           <div>
-            <label htmlFor="city" className="block text-sm font-medium text-[#0F1111] mb-1">
+            <label htmlFor="city" className="block text-sm font-medium text-ink mb-1">
               City <span className="text-red-600">*</span>
             </label>
             <input
@@ -145,11 +145,11 @@ export default async function EditAddressPage({
               type="text"
               required
               defaultValue={address.city}
-              className="w-full border border-[#888c8c] rounded-sm px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#e77600] focus:border-[#e77600]"
+              className="w-full border border-line-input rounded-sm px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand focus:border-brand"
             />
           </div>
           <div>
-            <label htmlFor="postalCode" className="block text-sm font-medium text-[#0F1111] mb-1">
+            <label htmlFor="postalCode" className="block text-sm font-medium text-ink mb-1">
               Postal code <span className="text-red-600">*</span>
             </label>
             <input
@@ -158,21 +158,21 @@ export default async function EditAddressPage({
               type="text"
               required
               defaultValue={address.postalCode}
-              className="w-full border border-[#888c8c] rounded-sm px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#e77600] focus:border-[#e77600]"
+              className="w-full border border-line-input rounded-sm px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand focus:border-brand"
             />
           </div>
         </div>
 
         {/* Province */}
         <div>
-          <label htmlFor="province" className="block text-sm font-medium text-[#0F1111] mb-1">
+          <label htmlFor="province" className="block text-sm font-medium text-ink mb-1">
             Province (optional)
           </label>
           <select
             id="province"
             name="province"
             defaultValue={address.province || ""}
-            className="w-full border border-[#888c8c] rounded-sm px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#e77600] bg-white"
+            className="w-full border border-line-input rounded-sm px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand bg-white"
           >
             <option value="">— Select province —</option>
             {ZA_PROVINCES.map((p) => (
@@ -183,7 +183,7 @@ export default async function EditAddressPage({
 
         {/* Country */}
         <div>
-          <label htmlFor="country" className="block text-sm font-medium text-[#0F1111] mb-1">
+          <label htmlFor="country" className="block text-sm font-medium text-ink mb-1">
             Country <span className="text-red-600">*</span>
           </label>
           <select
@@ -191,7 +191,7 @@ export default async function EditAddressPage({
             name="country"
             defaultValue={address.country}
             required
-            className="w-full border border-[#888c8c] rounded-sm px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#e77600] bg-white"
+            className="w-full border border-line-input rounded-sm px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand bg-white"
           >
             <option value="ZA">South Africa</option>
             <option value="ZW">Zimbabwe</option>
@@ -200,7 +200,7 @@ export default async function EditAddressPage({
 
         {/* Address Type */}
         <div>
-          <span className="block text-sm font-medium text-[#0F1111] mb-2">Address type</span>
+          <span className="block text-sm font-medium text-ink mb-2">Address type</span>
           <div className="flex gap-4">
             <label className="flex items-center gap-2 text-sm cursor-pointer">
               <input
@@ -208,7 +208,7 @@ export default async function EditAddressPage({
                 name="addressType"
                 value="Home/Residential"
                 defaultChecked={address.addressType !== "Office/Business"}
-                className="accent-[#e77600]"
+                className="accent-brand"
               />
               Home / Residential
             </label>
@@ -218,7 +218,7 @@ export default async function EditAddressPage({
                 name="addressType"
                 value="Office/Business"
                 defaultChecked={address.addressType === "Office/Business"}
-                className="accent-[#e77600]"
+                className="accent-brand"
               />
               Office / Business
             </label>
@@ -227,7 +227,7 @@ export default async function EditAddressPage({
 
         {/* Delivery Instructions */}
         <div>
-          <label htmlFor="deliveryInstructions" className="block text-sm font-medium text-[#0F1111] mb-1">
+          <label htmlFor="deliveryInstructions" className="block text-sm font-medium text-ink mb-1">
             Delivery instructions (optional)
           </label>
           <textarea
@@ -235,7 +235,7 @@ export default async function EditAddressPage({
             name="deliveryInstructions"
             rows={3}
             defaultValue={address.deliveryInstructions || ""}
-            className="w-full border border-[#888c8c] rounded-sm px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#e77600] focus:border-[#e77600] resize-none"
+            className="w-full border border-line-input rounded-sm px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand focus:border-brand resize-none"
           />
         </div>
 
@@ -246,7 +246,7 @@ export default async function EditAddressPage({
               type="checkbox"
               name="isDefault"
               defaultChecked={address.isDefault}
-              className="w-4 h-4 accent-[#e77600]"
+              className="w-4 h-4 accent-brand"
             />
             Make this my default address
           </label>
@@ -256,13 +256,13 @@ export default async function EditAddressPage({
         <div className="flex gap-3 pt-2">
           <button
             type="submit"
-            className="bg-[#FFD814] hover:bg-[#F7CA00] border border-[#FCD200] rounded-sm px-6 py-2 text-sm font-normal text-[#0F1111] cursor-pointer transition-colors"
+            className="bg-clay hover:bg-clay-hover rounded-sm px-6 py-2 text-sm font-semibold text-white cursor-pointer transition-colors"
           >
             Update address
           </button>
           <Link
             href="/account/addresses"
-            className="border border-[#888c8c] rounded-sm px-6 py-2 text-sm text-[#0F1111] hover:bg-[#f7f8f8] transition-colors"
+            className="border border-line-input rounded-sm px-6 py-2 text-sm text-ink hover:bg-sand transition-colors"
           >
             Cancel
           </Link>

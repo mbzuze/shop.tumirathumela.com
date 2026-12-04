@@ -45,16 +45,17 @@ export default function BuyNowButton({ product, disabled }: BuyNowButtonProps) {
     <button
       onClick={handleBuyNow}
       disabled={disabled || loading || !isLoaded}
-      className="w-full bg-[#FFA41C] hover:bg-[#FA8900] border border-[#FF8F00] rounded-full py-2 text-sm font-normal text-[#0F1111] cursor-pointer transition-colors disabled:opacity-60 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+      type="button"
+      className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-ink text-base font-semibold text-white transition-colors hover:bg-brand-ink disabled:cursor-not-allowed disabled:opacity-60"
       id="buy-now-button"
     >
       {loading ? (
         <>
           <Loader2 className="w-4 h-4 animate-spin" />
-          <span>Processing...</span>
+          <span>Taking you to checkout…</span>
         </>
       ) : (
-        "Buy Now"
+        "Buy now"
       )}
     </button>
   );

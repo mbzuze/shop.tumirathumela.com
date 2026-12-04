@@ -1,50 +1,51 @@
-"use client";
-
 import { Category } from "@/lib/cms-types";
 import Image from "next/image";
 import Link from "next/link";
 import { imageUrl } from "@/lib/imageUrl";
+import SectionHeading from "@/components/ui/SectionHeading";
 
-interface CategoryCirclesProps {
-  categories: Category[];
-}
+const TINTS = ["bg-brand-tint", "bg-sun-soft", "bg-clay-soft", "bg-sand", "bg-success-soft"];
 
-export default function CategoryCircles({ categories }: CategoryCirclesProps) {
-  if (!categories || categories.length === 0) return null;
+export default function CategoryCircles({ categories }: { categories: Category[] }) {
+  const departments = (categories ?? [])
+    .filter((c) => !c.parentCategory)
+    .sort((a, b) => (a.sortOrder ?? 999) - (b.sortOrder ?? 999));
+  if (departments.length === 0) return null;
 
   return (
-    <div className="bg-white py-8 px-4 md:px-8 max-w-[1500px] mx-auto w-full my-6 rounded-sm shadow-sm overflow-hidden">
-      <h2 className="text-xl md:text-2xl font-bold text-gray-900 mb-6">Shop by Category</h2>
-      
-      {/* Horizontal scrolling container */}
-      <div className="flex items-center space-x-6 sm:space-x-8 overflow-x-auto pb-4 no-scrollbar scroll-smooth">
-        {categories.map((category) => (
-          <Link 
-            key={category._id} 
-            href={`/categories/${category.slug?.current || ""}`}
-            className="flex flex-col items-center flex-shrink-0 group cursor-pointer"
-          >
-            <div className="relative w-24 h-24 sm:w-28 sm:h-28 rounded-full overflow-hidden border border-gray-200 bg-gray-50 flex-shrink-0 group-hover:border-tt-orange group-hover:shadow-md transition-all">
-              {category.image ? (
-                <Image
-                  src={imageUrl(category.image).url()}
-                  alt={category.name || "Category"}
-                  fill
-                  className="object-cover group-hover:scale-105 transition-transform"
-                />
-              ) : (
-                <div className="w-full h-full flex items-center justify-center text-gray-400 font-bold text-lg bg-gray-100">
-                  {category.name?.slice(0, 2).toUpperCase()}
-                </div>
-              )}
-            </div>
-            
-            <span className="text-xs sm:text-sm font-medium text-gray-700 mt-3 group-hover:text-tt-orange group-hover:underline text-center max-w-[100px] sm:max-w-[120px] line-clamp-2">
-              {category.name}
-            </span>
-          </Link>
+    <section aria-labelledby="shop-by-department" className="container-page">
+      <SectionHeading id="shop-by-department" title="Shop by department" />
+      <ul className="-mx-4 flex snap-x gap-3 overflow-x-auto px-4 pb-2 no-scrollbar md:mx-0 md:grid md:grid-cols-4 md:overflow-visible md:px-0 lg:grid-cols-6 xl:grid-cols-8">
+        {departments.map((category, i) => (
+          <li key={category._id} className="w-28 shrink-0 snap-start md:w-auto">
+            <Link
+              href={`/categories/${category.slug?.current || ""}`}
+              className="group flex flex-col items-center gap-2 rounded-2xl p-1 text-center"
+            >
+              <span
+                className={`relative block aspect-square w-full overflow-hidden rounded-2xl ${TINTS[i % TINTS.length]} ring-1 ring-line transition-all group-hover:-translate-y-0.5 group-hover:shadow-card`}
+              >
+                {category.image ? (
+                  <Image
+                    src={imageUrl(category.image).url()}
+                    alt=""
+                    fill
+                    sizes="(max-width: 768px) 112px, 160px"
+                    className="object-cover transition-transform duration-300 group-hover:scale-105"
+                  />
+                ) : (
+                  <span className="flex h-full w-full items-center justify-center font-display text-2xl font-extrabold text-brand/70">
+                    {category.name?.slice(0, 2)}
+                  </span>
+                )}
+              </span>
+              <span className="line-clamp-2 text-xs font-semibold text-ink group-hover:text-brand sm:text-sm">
+                {category.name}
+              </span>
+            </Link>
+          </li>
         ))}
-      </div>
-    </div>
+      </ul>
+    </section>
   );
 }

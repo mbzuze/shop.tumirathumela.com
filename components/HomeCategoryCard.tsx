@@ -23,7 +23,7 @@ export default function HomeCategoryCard({ category, products }: HomeCategoryCar
                         fill
                         className="object-cover rounded"
                     />
-                ) : <div className="bg-gray-200 w-full h-full"></div>}
+                ) : <div className="bg-stone-200 w-full h-full"></div>}
                  <p className="text-xs absolute bottom-0 bg-white/70 p-1 w-full truncate">{product.name}</p>
             </div>
           </Link>
@@ -31,7 +31,7 @@ export default function HomeCategoryCard({ category, products }: HomeCategoryCar
       </div>
       <Link
         href={`/categories/${category.slug?.current}`}
-        className="text-sm text-blue-600 hover:underline"
+        className="text-sm text-brand hover:underline"
       >
         Shop now
       </Link>

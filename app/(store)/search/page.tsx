@@ -1,6 +1,6 @@
 import { Suspense } from "react";
 import { searchProductsByName } from "@/lib/cms-client";
-import ProductThumbnail from "@/components/ProductThumbnail";
+import CatalogLayout from "@/components/search/CatalogLayout";
 import FilterSidebar from "@/components/search/FilterSidebar";
 import SortSelect from "@/components/search/SortSelect";
 import { Product } from "@/lib/cms-types";
@@ -40,6 +40,11 @@ function sortProducts(products: Product[], sort: string): Product[] {
       // featured — keep original relevance order
       return products;
   }
+}
+
+export async function generateMetadata({ searchParams }: SearchPageProps) {
+  const { query = "" } = await searchParams;
+  return { title: query ? `Search: ${query}` : "Search", robots: { index: false } };
 }
 
 async function SearchPage({ searchParams }: SearchPageProps) {
@@ -94,79 +99,40 @@ async function SearchPage({ searchParams }: SearchPageProps) {
 
   const totalCount = products.length;
 
+  const activeFilterCount = activeBrands.length + (minPrice || maxPrice ? 1 : 0) + (rating ? 1 : 0);
+
   return (
-    <div className="min-h-screen bg-[#EAEDED]">
-      <div className="max-w-7xl mx-auto px-4 py-4">
-
-        {/* Results heading */}
-        <div className="mb-2">
-          {query && (
-            <p className="text-sm text-[#565959]">
-              1–{Math.min(totalCount, 48)} of{" "}
-              <span className="font-bold text-[#0F1111]">{totalCount} results</span>{" "}
-              for{" "}
-              <span className="text-[#C7511F] font-bold">&ldquo;{query}&rdquo;</span>
-            </p>
-          )}
-        </div>
-
-        <div className="flex gap-4 items-start">
-
-          {/* ── Left Filter Sidebar ───────────────────────────────────── */}
-          <div className="hidden md:block w-56 shrink-0 bg-white rounded p-4 shadow-sm">
-            <Suspense fallback={<div className="animate-pulse h-64 bg-gray-100 rounded" />}>
-              <FilterSidebar
-                brands={brands}
-                categories={allCategories as any}
-                activeCategory={categorySlug}
-                activeBrands={activeBrands}
-                activeMinPrice={minPrice}
-                activeMaxPrice={maxPrice}
-                activeRating={rating}
-                query={query}
-              />
-            </Suspense>
-
-          </div>
-
-          {/* ── Results area ─────────────────────────────────────────── */}
-          <div className="flex-1 min-w-0">
-            {/* Top control bar */}
-            <div className="bg-white rounded px-4 py-2 mb-3 flex items-center justify-between shadow-sm flex-wrap gap-2">
-              <p className="text-sm text-[#565959]">
-                Showing {totalCount} result{totalCount !== 1 ? "s" : ""}
-                {query ? ` for "${query}"` : ""}
-              </p>
-              <Suspense fallback={null}>
-                <SortSelect current={sort} />
-              </Suspense>
-            </div>
-
-            {products.length === 0 ? (
-              <div className="bg-white rounded p-8 text-center shadow-sm">
-                <h1 className="text-2xl font-bold text-[#0F1111] mb-2">
-                  No results for &ldquo;{query}&rdquo;
-                </h1>
-                <p className="text-sm text-[#565959]">
-                  Try checking your spelling or use more general terms.
-                </p>
-              </div>
-            ) : (
-              <>
-                <h1 className="sr-only">
-                  {totalCount} search results for &ldquo;{query}&rdquo;
-                </h1>
-                <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3">
-                  {products.map((product) => (
-                    <ProductThumbnail key={product._id} product={product} />
-                  ))}
-                </div>
-              </>
-            )}
-          </div>
-        </div>
-      </div>
-    </div>
+    <CatalogLayout
+      eyebrow={query ? "Search results" : "Search"}
+      title={query ? <>&ldquo;{query}&rdquo;</> : "Search the shop"}
+      description={
+        query
+          ? `${totalCount} match${totalCount === 1 ? "" : "es"}${categorySlug && categorySlug !== "all" ? " in this department" : ""}.`
+          : "Type at least two letters in the search bar to find products."
+      }
+      products={products}
+      activeFilterCount={activeFilterCount}
+      sidebar={
+        <FilterSidebar
+          brands={brands}
+          // eslint-disable-next-line @typescript-eslint/no-explicit-any
+          categories={allCategories as any}
+          activeCategory={categorySlug}
+          activeBrands={activeBrands}
+          activeMinPrice={minPrice}
+          activeMaxPrice={maxPrice}
+          activeRating={rating}
+          query={query}
+        />
+      }
+      toolbarEnd={
+        <Suspense fallback={null}>
+          <SortSelect current={sort} />
+        </Suspense>
+      }
+      emptyTitle={query ? `No results for “${query}”` : "What are you looking for?"}
+      emptyBody={query ? "Check the spelling, try a more general word, or clear your filters." : "Search for groceries, electronics, beauty and more."}
+    />
   );
 }
 
