@@ -32,13 +32,13 @@ function StarRow({ stars }: { stars: number }) {
           key={i}
           className="w-3.5 h-3.5"
           viewBox="0 0 24 24"
-          fill="#FFA41C"
+          fill="#D9951A"
           fillOpacity={i < stars ? 1 : 0.25}
         >
           <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
         </svg>
       ))}
-      <span className="ml-1 text-sm text-[#007185]">& Up</span>
+      <span className="ml-1 text-sm text-ink">& up</span>
     </span>
   );
 }
@@ -114,10 +114,10 @@ export default function FilterSidebar({
   const mainDepartments = categories.filter(c => !c.parentCategory);
 
   return (
-    <aside className="w-full space-y-6 text-sm">
+    <aside className="w-full space-y-6 text-sm" aria-label="Filters">
       {/* Departments */}
       <div>
-        <h3 className="font-bold text-[#0F1111] mb-1">Department</h3>
+        <h3 className="mb-2 text-xs font-bold uppercase tracking-[0.12em] text-ink-muted">Department</h3>
         <ul className="space-y-1">
           {/* Current Drill-down */}
           {activeCategory && activeCategory !== "all" && (
@@ -125,61 +125,61 @@ export default function FilterSidebar({
               <li className="mb-1">
                  <button 
                   onClick={() => applyParam("category", parentCategory?.slug?.current || "all")}
-                  className="flex items-center gap-1 text-gray-600 hover:text-[#C7511F] font-medium"
+                  className="flex items-center gap-1 text-stone-600 hover:text-brand-ink font-medium"
                  >
                    <span className="text-[10px]">◀</span>
                    {parentCategory?.name || "Any Department"}
                  </button>
               </li>
               
-               <li className="pl-2 font-bold text-[#0F1111] mb-1">
+               <li className="pl-2 font-bold text-ink mb-1">
                  {currentCategory?.name}
                </li>
 
-              <div className="pl-4 border-l border-gray-200 ml-1">
+              <li className="pl-4 border-l border-line ml-1"><ul>
                 {subCategories.map((cat) => (
                   <li key={cat._id}>
                     <button
                       onClick={() => applyParam("category", cat.slug?.current as string)}
-                      className={`hover:text-[#C7511F] transition-colors block py-0.5 ${
-                        activeCategory === cat.slug?.current ? "font-bold text-[#0F1111]" : "text-[#007185]"
+                      className={`hover:text-brand transition-colors block py-1 text-left ${
+                        activeCategory === cat.slug?.current ? "font-bold text-brand" : "text-ink"
                       }`}
                     >
                       {cat.name}
                     </button>
                   </li>
                 ))}
-              </div>
+              </ul></li>
 
-              <div className="my-3 border-t border-gray-100" />
+              <li className="my-3 border-t border-line" aria-hidden />
             </>
           )}
 
           {/* All Main Departments */}
-          <div className="space-y-1">
-            <h4 className={`text-[11px] uppercase text-gray-400 font-bold tracking-wider mb-2 ${activeCategory && activeCategory !== "all" ? "" : "hidden"}`}>
-               Other Departments
-            </h4>
+          <li className="space-y-1"><ul>
+            <li className={`text-[11px] uppercase text-ink-muted font-bold tracking-wider mb-2 ${activeCategory && activeCategory !== "all" ? "" : "hidden"}`}>
+               Other departments
+            </li>
             {mainDepartments.map((cat) => (
               <li key={cat._id}>
                 <button
                   onClick={() => applyParam("category", cat.slug?.current as string)}
-                  className={`hover:text-[#C7511F] transition-colors block py-0.5 ${
-                    activeCategory === cat.slug?.current ? "font-bold text-[#0F1111]" : "text-[#007185]"
+                  className={`hover:text-brand transition-colors block py-1 text-left ${
+                    activeCategory === cat.slug?.current ? "font-bold text-brand" : "text-ink"
                   }`}
                 >
                   {cat.name}
                 </button>
               </li>
             ))}
-          </div>
+          </ul></li>
         </ul>
       </div>
 
 
       {/* Customer Reviews */}
       <div>
-        <h3 className="font-bold text-[#0F1111] mb-2">Customer Review</h3>
+        <h3 className="mb-2 text-xs font-bold uppercase tracking-[0.12em] text-ink-muted">Customer Review</h3>
         <ul className="space-y-1">
           {STAR_FILTERS.map((stars) => (
             <li key={stars}>
@@ -190,8 +190,8 @@ export default function FilterSidebar({
                     activeRating === String(stars) ? null : String(stars)
                   )
                 }
-                className={`flex items-center gap-1 hover:text-[#C7511F] transition-colors ${
-                  activeRating === String(stars) ? "font-bold text-[#C7511F]" : "text-[#007185]"
+                className={`flex items-center gap-1 hover:text-brand-ink transition-colors ${
+                  activeRating === String(stars) ? "font-bold rounded-full bg-brand-tint px-2 -mx-2" : ""
                 }`}
                 aria-label={`${stars} stars and up`}
               >
@@ -205,18 +205,18 @@ export default function FilterSidebar({
       {/* Brands */}
       {brands.length > 0 && (
         <div>
-          <h3 className="font-bold text-[#0F1111] mb-2">Brand</h3>
+          <h3 className="mb-2 text-xs font-bold uppercase tracking-[0.12em] text-ink-muted">Brand</h3>
           <ul className="space-y-1.5 max-h-48 overflow-y-auto pr-1">
             {brands.map((brand) => (
               <li key={brand.name}>
-                <label className="flex items-center gap-2 cursor-pointer hover:text-[#C7511F]">
+                <label className="flex items-center gap-2 cursor-pointer hover:text-brand-ink">
                   <input
                     type="checkbox"
                     checked={activeBrands.includes(brand.name)}
                     onChange={() => toggleBrand(brand.name)}
-                    className="accent-[#e77600] w-4 h-4"
+                    className="accent-brand w-4 h-4"
                   />
-                  <span className="text-[#0F1111]">{brand.name}</span>
+                  <span className="text-ink">{brand.name}</span>
                 </label>
               </li>
             ))}
@@ -226,28 +226,30 @@ export default function FilterSidebar({
 
       {/* Price range */}
       <div>
-        <h3 className="font-bold text-[#0F1111] mb-2">Price (ZAR)</h3>
+        <h3 className="mb-2 text-xs font-bold uppercase tracking-[0.12em] text-ink-muted">Price (rand)</h3>
         <div className="flex items-center gap-2">
           <input
             type="number"
             placeholder="Min"
+            aria-label="Minimum price in rand"
             value={minPrice}
             onChange={(e) => setMinPrice(e.target.value)}
-            className="w-20 border border-[#888c8c] rounded-sm px-2 py-1 text-xs focus:outline-none focus:ring-1 focus:ring-[#e77600]"
+            className="h-10 w-20 rounded-xl border border-line-input bg-white px-3 text-sm focus:outline-none focus:ring-2 focus:ring-brand"
             min={0}
           />
-          <span className="text-[#565959]">–</span>
+          <span className="text-ink-muted">–</span>
           <input
             type="number"
             placeholder="Max"
+            aria-label="Maximum price in rand"
             value={maxPrice}
             onChange={(e) => setMaxPrice(e.target.value)}
-            className="w-20 border border-[#888c8c] rounded-sm px-2 py-1 text-xs focus:outline-none focus:ring-1 focus:ring-[#e77600]"
+            className="h-10 w-20 rounded-xl border border-line-input bg-white px-3 text-sm focus:outline-none focus:ring-2 focus:ring-brand"
             min={0}
           />
           <button
             onClick={applyPriceRange}
-            className="border border-[#888c8c] rounded-sm px-2 py-1 text-xs hover:bg-[#f7f8f8] transition-colors"
+            className="h-10 rounded-full bg-ink px-4 text-sm font-semibold text-white hover:bg-brand-ink"
           >
             Go
           </button>
@@ -259,7 +261,7 @@ export default function FilterSidebar({
         <div>
           <button
             onClick={() => router.push(`/search?query=${encodeURIComponent(query)}`)}
-            className="text-xs text-[#007185] hover:text-[#C7511F] hover:underline"
+            className="text-xs text-brand hover:text-brand-ink hover:underline"
           >
             Clear all filters
           </button>

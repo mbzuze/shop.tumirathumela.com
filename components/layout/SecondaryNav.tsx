@@ -1,57 +1,68 @@
 "use client";
 
 import Link from "next/link";
-import { Menu as MenuIcon } from "lucide-react";
-import useLocationStore from "@/store/locationStore";
+import { usePathname } from "next/navigation";
+import { LayoutGrid, Flame, Store } from "lucide-react";
 import useUIStore from "@/store/uiStore";
+import { Category } from "@/lib/cms-types";
+import { cn } from "@/lib/utils";
 
-export default function SecondaryNav() {
-  const { country } = useLocationStore();
+export default function SecondaryNav({ categories = [] }: { categories?: Category[] }) {
   const toggleDrawerMenu = useUIStore((state) => state.toggleDrawerMenu);
+  const pathname = usePathname();
+
+  const departments = categories
+    .filter((c) => !c.parentCategory)
+    .sort((a, b) => (a.sortOrder ?? 999) - (b.sortOrder ?? 999))
+    .slice(0, 7);
+
+  const linkCls = (href: string) =>
+    cn(
+      "inline-flex h-10 items-center rounded-full px-3 text-sm font-medium text-ink-muted transition-colors hover:bg-sand hover:text-ink",
+      pathname === href && "bg-brand-tint text-brand font-semibold"
+    );
 
   return (
-    <div className="bg-tt-navy-light text-white px-2 sm:px-4 py-1 text-sm flex items-center overflow-x-auto whitespace-nowrap no-scrollbar border-b border-gray-700 shadow-sm">
-      <button 
-        onClick={toggleDrawerMenu}
-        className="flex items-center space-x-1 font-bold border border-transparent hover:border-white p-1 rounded cursor-pointer mr-2"
-      >
-        <MenuIcon className="w-5 h-5 sm:w-6 sm:h-6" />
-        <span>All</span>
-      </button>
-      
-      <div className="flex items-center space-x-1 sm:space-x-3">
-        <Link href="/customer-service" className="hover:border-white border border-transparent p-1 rounded">
-          Customer Service
+    <nav aria-label="Departments" className="sticky top-16 z-40 hidden border-b border-line bg-white/95 backdrop-blur lg:block">
+      <div className="container-page flex items-center gap-1 overflow-x-auto no-scrollbar">
+        <button
+          type="button"
+          onClick={toggleDrawerMenu}
+          className="mr-1 inline-flex h-10 shrink-0 items-center gap-2 rounded-full bg-ink px-4 text-sm font-semibold text-white hover:bg-brand-ink"
+        >
+          <LayoutGrid className="h-4 w-4" aria-hidden />
+          All departments
+        </button>
+
+        <Link href="/deals" className={cn(linkCls("/deals"), "shrink-0 gap-1.5 text-ink font-semibold")}>
+          <span className="flex h-5 w-5 items-center justify-center rounded-full bg-sun">
+            <Flame className="h-3 w-3 text-ink" aria-hidden />
+          </span>
+          Deals
         </Link>
-        <Link href="/deals" className="hover:border-white border border-transparent p-1 rounded">
-          Today's Deals
-        </Link>
-        <Link href="/categories/everyday-essentials" className="hover:border-white border border-transparent p-1 rounded hidden sm:block">
-          Everyday Essentials
-        </Link>
-        <Link href="/best-sellers" className="hover:border-white border border-transparent p-1 rounded">
-          Best Sellers
+        <Link href="/best-sellers" className={cn(linkCls("/best-sellers"), "shrink-0")}>
+          Best sellers
         </Link>
 
-        
-        {/* Dynamic Locale Link */}
-        <Link 
-          href={country === "ZW" ? "/search?query=zimbabwe" : "/search?query=south+africa"} 
-          className="hover:border-white border border-transparent p-1 rounded font-semibold text-tt-orange"
+        <span className="mx-2 h-5 w-px shrink-0 bg-line" aria-hidden />
+
+        {departments.map((cat) => {
+          const href = `/categories/${cat.slug?.current ?? ""}`;
+          return (
+            <Link key={cat._id} href={href} aria-current={pathname === href ? "page" : undefined} className={cn(linkCls(href), "shrink-0 whitespace-nowrap")}>
+              {cat.name}
+            </Link>
+          );
+        })}
+
+        <Link
+          href="/sell"
+          className="ml-auto inline-flex h-10 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-3 text-sm font-semibold text-brand hover:bg-brand-tint"
         >
-          {country === "ZW" ? "Shop Zim" : "Shop Mzansi"}
-        </Link>
-        
-        <Link href="/gift-cards" className="hover:border-white border border-transparent p-1 rounded hidden md:block">
-          Gift Cards
-        </Link>
-        <Link href="/sell" className="hover:border-white border border-transparent p-1 rounded hidden md:block">
-          Sell
-        </Link>
-        <Link href="/welcome" className="hover:border-white border border-transparent p-1 rounded hidden lg:block">
-          Welcome to TumiraThumela
+          <Store className="h-4 w-4" aria-hidden />
+          Sell with us
         </Link>
       </div>
-    </div>
+    </nav>
   );
 }

@@ -1,118 +1,108 @@
 "use client";
 
-import { ClerkLoaded, SignedIn, SignedOut, SignInButton, useUser, UserButton } from "@clerk/nextjs";
+import { ClerkLoaded, ClerkLoading, SignedIn, SignedOut, SignInButton, SignOutButton, useClerk, useUser } from "@clerk/nextjs";
 import Link from "next/link";
-import { useState, useRef, useEffect } from "react";
+import { ChevronDown, Package, MapPin, User, LogOut, Truck, LifeBuoy, Settings } from "lucide-react";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import { useState } from "react";
+
+const accountLinks = [
+  { href: "/account", label: "My account", icon: User },
+  { href: "/orders", label: "Orders & returns", icon: Package },
+  { href: "/account/addresses", label: "Address book", icon: MapPin },
+  { href: "/track-order", label: "Track a parcel", icon: Truck },
+  { href: "/customer-service", label: "Help centre", icon: LifeBuoy },
+];
 
 export default function AccountMenu() {
   const { user } = useUser();
-  const [isOpen, setIsOpen] = useState(false);
-  const timeoutRef = useRef<NodeJS.Timeout>(null);
-
-  const handleMouseEnter = () => {
-    if (timeoutRef.current) clearTimeout(timeoutRef.current);
-    setIsOpen(true);
-  };
-
-  const handleMouseLeave = () => {
-    timeoutRef.current = setTimeout(() => {
-      setIsOpen(false);
-    }, 200);
-  };
-
-  // Cleanup timeout
-  useEffect(() => {
-    return () => {
-      if (timeoutRef.current) clearTimeout(timeoutRef.current);
-    };
-  }, []);
+  const { openUserProfile } = useClerk();
+  const [open, setOpen] = useState(false);
 
   return (
-    <div
-      className="relative border-2 border-transparent hover:border-white p-1 cursor-pointer flex flex-col"
-      onMouseEnter={handleMouseEnter}
-      onMouseLeave={handleMouseLeave}
-    >
-      <p className="text-xs">Hello, {user ? user.firstName : "sign in"}</p>
-      <div className="flex items-center">
-        <p className="font-bold text-sm">Account & Lists</p>
-        <span className="ml-1 text-xs text-gray-400">▼</span>
-      </div>
-
-      {isOpen && (
-        <div className="absolute top-full right-0 mt-1 w-64 bg-white text-black shadow-lg rounded-md p-4 z-50 cursor-default" onClick={(e) => e.stopPropagation()}>
+    <Popover open={open} onOpenChange={setOpen}>
+      <PopoverTrigger asChild>
+        <button
+          type="button"
+          aria-label={user ? "Account menu" : "Sign in or open account menu"}
+          className="flex h-11 items-center gap-2 rounded-full pl-1.5 pr-3 text-left hover:bg-white/10"
+        >
+          <span className="flex h-8 w-8 items-center justify-center overflow-hidden rounded-full bg-white/15">
+            {user?.imageUrl ? (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img src={user.imageUrl} alt="" className="h-full w-full object-cover" />
+            ) : (
+              <User className="h-4 w-4" aria-hidden />
+            )}
+          </span>
+          <span className="hidden flex-col leading-tight md:flex">
+            <span className="text-[11px] text-white/70">
+              <ClerkLoading>Hello</ClerkLoading>
+              <ClerkLoaded>{user ? `Hi, ${user.firstName ?? "there"}` : "Welcome"}</ClerkLoaded>
+            </span>
+            <span className="flex items-center gap-1 text-sm font-semibold">
+              {user ? "Account" : "Sign in"}
+              <ChevronDown className="h-3.5 w-3.5 opacity-70" aria-hidden />
+            </span>
+          </span>
+        </button>
+      </PopoverTrigger>
+      <PopoverContent align="end" sideOffset={8} className="w-72 rounded-2xl border-line p-0 shadow-lift">
+        <ClerkLoaded>
+          <div className="border-b border-line p-4">
+            <SignedOut>
+              <p className="mb-3 text-sm text-ink-muted">Track orders, save addresses and check out faster.</p>
+              <SignInButton mode="modal">
+                <button className="h-11 w-full rounded-full bg-clay text-sm font-semibold text-white hover:bg-clay-hover">
+                  Sign in or create account
+                </button>
+              </SignInButton>
+            </SignedOut>
+            <SignedIn>
+              <p className="font-display text-base font-bold text-ink">Hi, {user?.firstName ?? "there"}</p>
+              <p className="truncate text-xs text-ink-muted">{user?.emailAddresses[0]?.emailAddress}</p>
+            </SignedIn>
+          </div>
+        </ClerkLoaded>
+        <ul className="p-2">
+          {accountLinks.map(({ href, label, icon: Icon }) => (
+            <li key={href}>
+              <Link
+                href={href}
+                onClick={() => setOpen(false)}
+                className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm text-ink hover:bg-sand"
+              >
+                <Icon className="h-4 w-4 text-brand" aria-hidden />
+                {label}
+              </Link>
+            </li>
+          ))}
           <ClerkLoaded>
-            <div className="flex flex-col items-center border-b border-gray-200 pb-4 mb-4">
-              <SignedOut>
-                <SignInButton mode="modal">
-                  <button className="bg-tt-orange hover:bg-tt-orange-hover text-black w-full py-2 rounded-md font-bold mb-2 shadow-sm">
-                    Sign in
+            <SignedIn>
+              <li className="mt-1 border-t border-line pt-1">
+                <button
+                  onClick={() => {
+                    setOpen(false);
+                    openUserProfile();
+                  }}
+                  className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-sm text-ink hover:bg-sand"
+                >
+                  <Settings className="h-4 w-4 text-brand" aria-hidden />
+                  Profile & security
+                </button>
+              </li>
+              <li>
+                <SignOutButton>
+                  <button className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-sm text-ink-muted hover:bg-sand hover:text-ink">
+                    <LogOut className="h-4 w-4" aria-hidden />
+                    Sign out
                   </button>
-                </SignInButton>
-                <p className="text-xs text-gray-600">
-                  New customer?{" "}
-                  <SignInButton mode="modal">
-                    <span className="text-blue-600 hover:underline cursor-pointer">Start here.</span>
-                  </SignInButton>
-                </p>
-              </SignedOut>
-              <SignedIn>
-                <div className="flex items-center space-x-3 w-full">
-                  <UserButton />
-                  <div className="flex flex-col">
-                    <span className="font-bold text-sm">Hi, {user?.firstName}</span>
-                    <span className="text-xs text-gray-500">{user?.emailAddresses[0]?.emailAddress}</span>
-                  </div>
-                </div>
-              </SignedIn>
-            </div>
-
-            <div className="grid grid-cols-2 gap-4 text-sm">
-              <div>
-                <h3 className="font-bold mb-2">Your Lists</h3>
-                <ul className="space-y-2">
-                  <li>
-                    <Link href="#" className="hover:text-tt-orange hover:underline">
-                      Create a List
-                    </Link>
-                  </li>
-                  <li>
-                    <Link href="#" className="hover:text-tt-orange hover:underline">
-                      Find a List or Registry
-                    </Link>
-                  </li>
-                </ul>
-              </div>
-              <div className="border-l border-gray-200 pl-4">
-                <h3 className="font-bold mb-2">Your Account</h3>
-                <ul className="space-y-2">
-                  <li>
-                    <Link href="/account" className="hover:text-tt-orange hover:underline">
-                      Account
-                    </Link>
-                  </li>
-                  <li>
-                    <Link href="/orders" className="hover:text-tt-orange hover:underline">
-                      Orders
-                    </Link>
-                  </li>
-                  <li>
-                    <Link href="#" className="hover:text-tt-orange hover:underline">
-                      Recommendations
-                    </Link>
-                  </li>
-                  <SignedIn>
-                    <li className="pt-2 mt-2 border-t border-gray-100">
-                      {/* For Clerk sign out, it's generally handled by UserButton, but we can provide a manual link or just rely on UserButton */}
-                      <span className="text-gray-500 text-xs italic">Use avatar to sign out</span>
-                    </li>
-                  </SignedIn>
-                </ul>
-              </div>
-            </div>
+                </SignOutButton>
+              </li>
+            </SignedIn>
           </ClerkLoaded>
-        </div>
-      )}
-    </div>
+        </ul>
+      </PopoverContent>
+    </Popover>
   );
 }

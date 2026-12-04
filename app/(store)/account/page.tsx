@@ -20,10 +20,10 @@ function AccountCard({
   return (
     <Link
       href={href}
-      className="block border border-[#ddd] rounded-sm p-5 bg-white hover:shadow-md hover:border-[#007185] transition-all"
+      className="block border border-line rounded-sm p-5 bg-white hover:shadow-md hover:border-brand transition-all"
     >
-      <h2 className="font-bold text-[#0F1111] mb-1">{title}</h2>
-      <p className="text-sm text-[#565959]">{description}</p>
+      <h2 className="font-bold text-ink mb-1">{title}</h2>
+      <p className="text-sm text-ink-muted">{description}</p>
     </Link>
   );
 }
@@ -40,16 +40,16 @@ export default async function AccountPage() {
 
   return (
     <div className="max-w-5xl mx-auto px-4 py-6">
-      <nav className="text-sm text-[#007185] mb-4">
-        <Link href="/" className="hover:underline hover:text-[#C7511F]">Home</Link>
-        <span className="mx-1 text-[#565959]">›</span>
-        <span className="text-[#C7511F]">Your Account</span>
+      <nav className="text-sm text-brand mb-4">
+        <Link href="/" className="hover:underline hover:text-brand-ink">Home</Link>
+        <span className="mx-1 text-ink-muted">›</span>
+        <span className="text-brand-ink">Your Account</span>
       </nav>
 
-      <h1 className="text-3xl font-normal text-[#0F1111] mb-1">
+      <h1 className="text-3xl font-normal text-ink mb-1">
         Hello, {displayName}
       </h1>
-      {email && <p className="text-sm text-[#565959] mb-6">{email}</p>}
+      {email && <p className="text-sm text-ink-muted mb-6">{email}</p>}
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
         <AccountCard
@@ -84,17 +84,17 @@ export default async function AccountPage() {
         />
       </div>
 
-      <div className="mt-8 pt-6 border-t border-[#ddd] flex items-center justify-between flex-wrap gap-4">
+      <div className="mt-8 pt-6 border-t border-line flex items-center justify-between flex-wrap gap-4">
         <div>
-          <h2 className="text-base font-semibold text-[#0F1111] mb-1">
+          <h2 className="text-base font-semibold text-ink mb-1">
             Login &amp; Security
           </h2>
-          <p className="text-sm text-[#565959]">
+          <p className="text-sm text-ink-muted">
             Signed in as {email ?? user.username ?? "your account"}.
           </p>
         </div>
         <SignOutButton redirectUrl="/">
-          <button className="border border-[#888c8c] rounded-sm px-6 py-2 text-sm text-[#0F1111] hover:bg-[#f7f8f8] transition-colors cursor-pointer">
+          <button className="border border-line-input rounded-sm px-6 py-2 text-sm text-ink hover:bg-sand transition-colors cursor-pointer">
             Sign out
           </button>
         </SignOutButton>

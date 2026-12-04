@@ -26,7 +26,7 @@ export default function ImageGallery({ images, productName }: ImageGalleryProps)
 
   if (validImages.length === 0) {
     return (
-      <div className="flex items-center justify-center w-full aspect-square bg-gray-100 rounded text-gray-400 text-sm">
+      <div className="flex aspect-square w-full items-center justify-center rounded-3xl bg-sand text-sm text-ink-muted">
         No image available
       </div>
     );
@@ -42,24 +42,27 @@ export default function ImageGallery({ images, productName }: ImageGalleryProps)
   };
 
   return (
-    <div className="flex gap-3">
+    <div className="flex flex-col-reverse gap-3 md:flex-row">
       {/* Thumbnail strip */}
       {validImages.length > 1 && (
-        <div className="flex flex-col gap-2 w-16 shrink-0">
+        <div className="flex gap-2 overflow-x-auto no-scrollbar md:w-20 md:shrink-0 md:flex-col md:overflow-visible">
           {validImages.map((img, i) => (
             <button
               key={img._key || i}
               onClick={() => setActiveIndex(i)}
               onMouseEnter={() => setActiveIndex(i)}
-              className={`relative w-16 h-16 border-2 rounded overflow-hidden transition-all ${
+              aria-label={`Show image ${i + 1}`}
+              aria-current={activeIndex === i}
+              className={`relative h-16 w-16 shrink-0 overflow-hidden rounded-xl border-2 bg-white transition-all md:h-20 md:w-20 ${
                 activeIndex === i
-                  ? "border-[#e77600]"
-                  : "border-[#ddd] hover:border-[#007185]"
+                  ? "border-brand"
+                  : "border-line hover:border-line-strong"
               }`}
             >
               <Image
                 src={imageUrl(img).width(64).height(64).url()}
-                alt={`${productName} thumbnail ${i + 1}`}
+                alt=""
+                sizes="80px"
                 fill
                 className="object-contain p-1"
               />
@@ -70,7 +73,7 @@ export default function ImageGallery({ images, productName }: ImageGalleryProps)
 
       {/* Main image with zoom */}
       <div
-        className="relative flex-1 aspect-square overflow-hidden rounded border border-[#ddd] cursor-zoom-in"
+        className="relative aspect-square flex-1 cursor-zoom-in overflow-hidden rounded-3xl border border-line bg-white"
         onMouseEnter={() => setIsZoomed(true)}
         onMouseLeave={() => setIsZoomed(false)}
         onMouseMove={handleMouseMove}
@@ -80,7 +83,8 @@ export default function ImageGallery({ images, productName }: ImageGalleryProps)
           alt={`${productName} — image ${activeIndex + 1}`}
           fill
           priority
-          className={`object-contain transition-transform duration-200 ${
+          sizes="(max-width: 1024px) 100vw, 560px"
+          className={`object-contain p-6 transition-transform duration-200 ${
             isZoomed ? "scale-150" : "scale-100"
           }`}
           style={

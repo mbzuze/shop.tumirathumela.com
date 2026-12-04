@@ -58,7 +58,7 @@ export function StarRating({
       {showCount && count !== undefined && (
         <span
           className={cn(
-            "text-[#007185] hover:text-[#C7511F] hover:underline cursor-pointer",
+            "text-brand hover:text-brand-ink hover:underline cursor-pointer",
             countClasses[size]
           )}
         >
@@ -78,7 +78,7 @@ function StarFull() {
       width={STAR_SIZE}
       height={STAR_SIZE}
       viewBox="0 0 24 24"
-      fill="#FFA41C"
+      fill="#D9951A"
       xmlns="http://www.w3.org/2000/svg"
     >
       <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
@@ -92,7 +92,7 @@ function StarEmpty() {
       width={STAR_SIZE}
       height={STAR_SIZE}
       viewBox="0 0 24 24"
-      fill="#FFA41C"
+      fill="#D9951A"
       fillOpacity="0.3"
       xmlns="http://www.w3.org/2000/svg"
     >
@@ -112,8 +112,8 @@ function StarPartial({ fill }: { fill: number }) {
     >
       <defs>
         <linearGradient id={id}>
-          <stop offset={`${fill * 100}%`} stopColor="#FFA41C" />
-          <stop offset={`${fill * 100}%`} stopColor="#FFA41C" stopOpacity="0.3" />
+          <stop offset={`${fill * 100}%`} stopColor="#D9951A" />
+          <stop offset={`${fill * 100}%`} stopColor="#D9951A" stopOpacity="0.3" />
         </linearGradient>
       </defs>
       <path

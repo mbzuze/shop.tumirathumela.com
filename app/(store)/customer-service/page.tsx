@@ -17,10 +17,10 @@ function HelpCard({
   return (
     <Link
       href={href}
-      className="block border border-[#ddd] rounded-sm p-5 bg-white hover:shadow-md hover:border-[#007185] transition-all"
+      className="block border border-line rounded-sm p-5 bg-white hover:shadow-md hover:border-brand transition-all"
     >
-      <h3 className="font-bold text-[#0F1111] mb-1">{title}</h3>
-      <p className="text-sm text-[#565959]">{description}</p>
+      <h3 className="font-bold text-ink mb-1">{title}</h3>
+      <p className="text-sm text-ink-muted">{description}</p>
     </Link>
   );
 }
@@ -28,14 +28,14 @@ function HelpCard({
 export default function CustomerServicePage() {
   return (
     <div className="max-w-4xl mx-auto px-4 py-10">
-      <nav className="text-sm text-[#007185] mb-6">
-        <Link href="/" className="hover:underline hover:text-[#C7511F]">Home</Link>
-        <span className="mx-1 text-[#565959]">›</span>
-        <span className="text-[#C7511F]">Customer Service</span>
+      <nav className="text-sm text-brand mb-6">
+        <Link href="/" className="hover:underline hover:text-brand-ink">Home</Link>
+        <span className="mx-1 text-ink-muted">›</span>
+        <span className="text-brand-ink">Customer Service</span>
       </nav>
 
-      <h1 className="text-3xl font-normal text-[#0F1111] mb-2">Customer Service</h1>
-      <p className="text-[#565959] text-sm mb-8">
+      <h1 className="text-3xl font-normal text-ink mb-2">Customer Service</h1>
+      <p className="text-ink-muted text-sm mb-8">
         We&apos;re here to help with orders across South Africa and Zimbabwe.
       </p>
 
@@ -62,43 +62,43 @@ export default function CustomerServicePage() {
         />
       </div>
 
-      <div className="space-y-8 text-sm text-[#0F1111]">
+      <div className="space-y-8 text-sm text-ink">
         <section>
           <h2 className="text-lg font-bold mb-3">Frequently Asked Questions</h2>
           <div className="space-y-4">
             <div>
-              <h3 className="font-semibold text-[#0F1111]">How long does delivery take?</h3>
-              <p className="text-[#565959] leading-relaxed">
+              <h3 className="font-semibold text-ink">How long does delivery take?</h3>
+              <p className="text-ink-muted leading-relaxed">
                 Orders placed before 14:00 are typically dispatched the same day, with delivery
                 within 1–2 business days for South African addresses and 3–5 business days for
                 cross-border delivery to Zimbabwe. See{" "}
-                <Link href="/shipping" className="text-[#007185] hover:underline">
+                <Link href="/shipping" className="text-brand hover:underline">
                   Shipping &amp; Delivery
                 </Link>{" "}
                 for full details.
               </p>
             </div>
             <div>
-              <h3 className="font-semibold text-[#0F1111]">Which currencies can I pay in?</h3>
-              <p className="text-[#565959] leading-relaxed">
+              <h3 className="font-semibold text-ink">Which currencies can I pay in?</h3>
+              <p className="text-ink-muted leading-relaxed">
                 Prices are shown in ZAR for South African delivery and USD for Zimbabwe delivery,
                 calculated at checkout using current exchange rates.
               </p>
             </div>
             <div>
-              <h3 className="font-semibold text-[#0F1111]">Can I change or cancel my order?</h3>
-              <p className="text-[#565959] leading-relaxed">
+              <h3 className="font-semibold text-ink">Can I change or cancel my order?</h3>
+              <p className="text-ink-muted leading-relaxed">
                 Contact us as soon as possible after placing your order — we can usually amend or
                 cancel an order before it&apos;s dispatched. Once dispatched, please use our{" "}
-                <Link href="/returns" className="text-[#007185] hover:underline">
+                <Link href="/returns" className="text-brand hover:underline">
                   returns process
                 </Link>{" "}
                 instead.
               </p>
             </div>
             <div>
-              <h3 className="font-semibold text-[#0F1111]">Do you deliver outside major cities?</h3>
-              <p className="text-[#565959] leading-relaxed">
+              <h3 className="font-semibold text-ink">Do you deliver outside major cities?</h3>
+              <p className="text-ink-muted leading-relaxed">
                 Yes — we deliver across South Africa and Zimbabwe. Delivery times may be longer for
                 addresses outside Johannesburg, Cape Town, Durban, and Harare.
               </p>
@@ -106,32 +106,32 @@ export default function CustomerServicePage() {
           </div>
         </section>
 
-        <section className="bg-[#f7fafa] border border-[#ddd] rounded p-6">
+        <section className="bg-sand border border-line rounded p-6">
           <h2 className="text-lg font-bold mb-3">Still need help? Contact us</h2>
           <dl className="space-y-2">
             <div className="flex gap-2">
               <dt className="font-semibold w-24 shrink-0">Phone</dt>
-              <dd className="text-[#565959]">
-                <a href="tel:+27115680663" className="text-[#007185] hover:underline">+27 11 568 0663</a>
+              <dd className="text-ink-muted">
+                <a href="tel:+27115680663" className="text-brand hover:underline">+27 11 568 0663</a>
                 {" "}·{" "}
-                <a href="tel:+27781663816" className="text-[#007185] hover:underline">+27 78 166 3816</a>
+                <a href="tel:+27781663816" className="text-brand hover:underline">+27 78 166 3816</a>
               </dd>
             </div>
             <div className="flex gap-2">
               <dt className="font-semibold w-24 shrink-0">Email</dt>
-              <dd className="text-[#565959]">
-                <a href="mailto:support@tumirathumela.com" className="text-[#007185] hover:underline">
+              <dd className="text-ink-muted">
+                <a href="mailto:support@tumirathumela.com" className="text-brand hover:underline">
                   support@tumirathumela.com
                 </a>
               </dd>
             </div>
             <div className="flex gap-2">
               <dt className="font-semibold w-24 shrink-0">Hours</dt>
-              <dd className="text-[#565959]">08:00–16:00, Monday–Saturday</dd>
+              <dd className="text-ink-muted">08:00–16:00, Monday–Saturday</dd>
             </div>
             <div className="flex gap-2">
               <dt className="font-semibold w-24 shrink-0">Address</dt>
-              <dd className="text-[#565959]">222 Smit Street, Braamfontein, Johannesburg, 2001, South Africa</dd>
+              <dd className="text-ink-muted">222 Smit Street, Braamfontein, Johannesburg, 2001, South Africa</dd>
             </div>
           </dl>
         </section>

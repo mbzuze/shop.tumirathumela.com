@@ -42,12 +42,12 @@ function SuccessPage() {
   }, [orderNumber, clearBasket]);
 
   return (
-    <div className="flex flex-col items-center justify-center min-h-screen bg-gray-50">
+    <div className="flex flex-col items-center justify-center min-h-screen bg-stone-50">
       <div className="bg-white p-12 rounded-xl shadow-lg max-w-2xl w-full mx-4">
         {verifying ? (
           <div className="flex flex-col items-center py-8 gap-4">
             <Loader2 className="h-10 w-10 animate-spin text-green-600" />
-            <p className="text-lg text-gray-700">Confirming your payment…</p>
+            <p className="text-lg text-stone-700">Confirming your payment…</p>
           </div>
         ) : (
           <>
@@ -86,15 +86,15 @@ function SuccessPage() {
               {paid ? "Thank You for Your Order!" : "Payment Still Processing"}
             </h1>
 
-            <div className="border-t border-b border-gray-200 py-6 mb-6">
-              <p className="text-lg text-gray-700 mb-4">
+            <div className="border-t border-b border-stone-200 py-6 mb-6">
+              <p className="text-lg text-stone-700 mb-4">
                 {paid
                   ? "Your order has been confirmed and will be shipped shortly."
                   : "We're still confirming your payment with the gateway — this can take a minute. Refresh this page, or check your order status below."}
               </p>
               <div className="space-y-2">
                 {orderNumber && (
-                  <p className="text-gray-700 flex items-center space-x-5">
+                  <p className="text-stone-700 flex items-center space-x-5">
                     <span>Order Number:</span>
                     <span className="font-mono text-sm text-green-600">
                       {orderNumber}

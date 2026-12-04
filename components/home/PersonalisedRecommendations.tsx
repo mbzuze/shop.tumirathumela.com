@@ -7,56 +7,45 @@ export default function PersonalisedRecommendations() {
   const { user } = useUser();
 
   return (
-    <div className="bg-white border-t border-b border-gray-200 py-10 my-8 w-full">
-      <div className="max-w-[1500px] mx-auto px-4 md:px-8 flex flex-col items-center justify-center text-center">
+    <section aria-label="Your account" className="container-page">
+      <div className="flex flex-col items-start justify-between gap-5 rounded-3xl border border-line bg-white p-6 sm:flex-row sm:items-center sm:p-8">
         <ClerkLoaded>
-          
-          {/* Guest State */}
           <SignedOut>
-            <div className="space-y-3 max-w-sm">
-              <p className="text-sm font-semibold text-gray-900">
-                See personalized recommendations
+            <div>
+              <h2 className="font-display text-xl font-bold text-ink">Save addresses on both sides of the border</h2>
+              <p className="mt-1 text-sm text-ink-muted">
+                Create an account to check out faster, keep a Harare and a Joburg address, and track every order.
               </p>
+            </div>
+            <div className="flex shrink-0 gap-2">
               <SignInButton mode="modal">
-                <button className="w-full bg-tt-orange hover:bg-tt-orange-hover text-black py-2 rounded font-bold text-sm shadow-sm transition-colors cursor-pointer">
+                <button className="h-11 rounded-full bg-clay px-6 text-sm font-semibold text-white hover:bg-clay-hover">
                   Sign in
                 </button>
               </SignInButton>
-              <p className="text-xs text-gray-500">
-                New customer?{" "}
-                <SignInButton mode="modal">
-                  <span className="text-blue-600 hover:underline cursor-pointer">Start here.</span>
-                </SignInButton>
-              </p>
+              <SignInButton mode="modal">
+                <button className="h-11 rounded-full px-5 text-sm font-semibold text-brand ring-1 ring-line hover:bg-brand-tint">
+                  Create account
+                </button>
+              </SignInButton>
             </div>
           </SignedOut>
-
-          {/* Authenticated State */}
           <SignedIn>
-            <div className="space-y-2">
-              <h2 className="text-xl font-bold text-gray-900">
-                Welcome back, {user?.firstName}!
-              </h2>
-              <p className="text-sm text-gray-600">
-                Based on your shopping history, we've curated custom departments for you.
-              </p>
-              <div className="flex gap-4 justify-center mt-6">
-                <Link href="/orders">
-                  <button className="border border-gray-300 hover:bg-gray-50 px-6 py-2 rounded text-sm font-medium">
-                    Your Orders
-                  </button>
-                </Link>
-                <Link href="/search?query=deals">
-                  <button className="bg-tt-navy hover:bg-[#232F3E] text-white px-6 py-2 rounded text-sm font-medium">
-                    Today's Deals
-                  </button>
-                </Link>
-              </div>
+            <div>
+              <h2 className="font-display text-xl font-bold text-ink">Welcome back, {user?.firstName ?? "friend"}</h2>
+              <p className="mt-1 text-sm text-ink-muted">Pick up where you left off, or check on a parcel.</p>
+            </div>
+            <div className="flex shrink-0 gap-2">
+              <Link href="/orders" className="inline-flex h-11 items-center rounded-full px-5 text-sm font-semibold text-brand ring-1 ring-line hover:bg-brand-tint">
+                Your orders
+              </Link>
+              <Link href="/deals" className="inline-flex h-11 items-center rounded-full bg-ink px-5 text-sm font-semibold text-white hover:bg-brand-ink">
+                Today&apos;s deals
+              </Link>
             </div>
           </SignedIn>
-
         </ClerkLoaded>
       </div>
-    </div>
+    </section>
   );
 }

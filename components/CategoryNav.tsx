@@ -6,7 +6,7 @@ export default async function CategoryNav() {
   const categories = (await getAllCategories()) as Category[];
 
   return (
-    <div className="flex items-center bg-[#232F3E] text-white px-4 py-1 text-sm space-x-4 overflow-x-auto">
+    <div className="flex items-center bg-brand-ink text-white px-4 py-1 text-sm space-x-4 overflow-x-auto">
       {categories.slice(0, 12).map((cat) => (
         <Link
           href={`/categories/${cat.slug?.current}`}
